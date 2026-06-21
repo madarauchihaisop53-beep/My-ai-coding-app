@@ -133,10 +133,24 @@ function App() {
   };
 
   return (
-    <div className="flex h-screen w-full bg-background overflow-hidden font-sans">
-      <Sidebar isOpen={isSidebarOpen && !isChatActive} />
+    <div className="flex h-screen w-full bg-background overflow-hidden font-sans relative">
+      {/* Mobile Overlay */}
+      {isSidebarOpen && !isChatActive && (
+        <div
+          className="md:hidden fixed inset-0 bg-black/20 z-10 transition-opacity"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
 
-      <div className="flex-1 flex flex-col relative w-full h-full">
+      <div className="hidden md:block">
+        <Sidebar isOpen={isSidebarOpen && !isChatActive} />
+      </div>
+
+      <div className="md:hidden">
+        <Sidebar isOpen={isSidebarOpen} />
+      </div>
+
+      <div className="flex-1 flex flex-col relative w-full h-full md:pl-0">
         <Header
           isChatActive={isChatActive}
           onMenuClick={toggleSidebar}
@@ -147,9 +161,9 @@ function App() {
           {!isChatActive ? (
             <>
               <LandingCanvas />
-              <div className="absolute bottom-8 left-0 right-0 flex justify-center px-4">
-                <div className="w-full max-w-2xl bg-white border border-border rounded-3xl p-2 flex items-end shadow-lg pointer-events-auto">
-                  <button className="p-3 text-gray-500 hover:text-gray-700 bg-gray-100 rounded-full shrink-0 ml-1 mb-1" id="plus-btn-landing">
+              <div className="absolute bottom-4 md:bottom-8 left-0 right-0 flex justify-center px-4 md:px-0">
+                <div className="w-full max-w-2xl bg-white border border-border rounded-3xl p-2 flex items-end shadow-xl hover:shadow-2xl transition-shadow pointer-events-auto">
+                  <button className="p-3 text-black hover:bg-gray-50 bg-white border border-black rounded-full shrink-0 ml-1 mb-1 transition-colors" id="plus-btn-landing">
                     <Plus size={20} />
                   </button>
                   <form onSubmit={handleInitialSend} className="flex-1 mx-3 flex items-end">

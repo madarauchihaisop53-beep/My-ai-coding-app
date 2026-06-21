@@ -48,10 +48,10 @@ export const ChatLayout: React.FC<ChatLayoutProps> = ({ messages, code, onSendMe
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-0 right-0 flex justify-center px-4 pointer-events-none">
-        <div className="w-full max-w-2xl bg-white border border-border rounded-3xl p-2 flex items-end shadow-lg pointer-events-auto">
+      <div className="absolute bottom-4 md:bottom-8 left-0 right-0 flex justify-center px-4 md:px-0 pointer-events-none">
+        <div className="w-full max-w-2xl bg-white border border-border rounded-3xl p-2 flex items-end shadow-xl hover:shadow-2xl transition-shadow pointer-events-auto">
 
-          <button className="p-3 text-gray-500 hover:text-gray-700 bg-gray-100 rounded-full shrink-0 ml-1 mb-1">
+          <button className="p-3 text-black hover:bg-gray-50 bg-white border border-black rounded-full shrink-0 ml-1 mb-1 transition-colors">
             <Plus size={20} />
           </button>
 

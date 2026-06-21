@@ -41,7 +41,7 @@ export const ChatFeed: React.FC<ChatFeedProps> = ({ messages }) => {
                   <div className="mb-4">
                     <button
                       onClick={() => toggleLog(msg.id)}
-                      className="flex items-center space-x-2 text-gray-500 hover:text-gray-700 transition-colors bg-gray-50 px-3 py-1.5 rounded-md border border-gray-100 font-mono text-sm"
+                      className="flex items-center space-x-2 text-black bg-white border border-black rounded-md hover:bg-gray-50 transition-colors px-3 py-1.5 font-mono text-sm"
                     >
                       {expandedLogs[msg.id] ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                       <span>Worked for {msg.telemetry.time}</span>

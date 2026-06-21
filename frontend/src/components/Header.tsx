@@ -14,7 +14,7 @@ export const Header: React.FC<HeaderProps> = ({ isChatActive, onMenuClick, activ
       <div className="flex items-center">
         <button
           onClick={onMenuClick}
-          className="p-2 hover:bg-gray-100 rounded-md text-gray-700 transition-colors"
+          className="p-2 bg-white text-black border border-black rounded-md hover:bg-gray-50 transition-colors"
         >
           {isChatActive ? <ArrowLeft size={20} /> : <Menu size={20} />}
         </button>
@@ -23,7 +23,7 @@ export const Header: React.FC<HeaderProps> = ({ isChatActive, onMenuClick, activ
       <div className="flex flex-col items-center">
         <div className="flex items-center space-x-2 bg-chatbg px-4 py-1.5 rounded-full border border-gray-200">
           <div className="w-2 h-2 rounded-full bg-primary" />
-          <span className="text-sm font-medium text-gray-800">NexusLink / Vault AI</span>
+          <span className="text-sm font-medium text-gray-800">Omega AI</span>
         </div>
 
         {isChatActive && (
@@ -35,7 +35,7 @@ export const Header: React.FC<HeaderProps> = ({ isChatActive, onMenuClick, activ
       </div>
 
       <div className="flex items-center">
-        <button className="p-2 hover:bg-gray-100 rounded-md text-gray-500 transition-colors">
+        <button className="p-2 bg-white text-black border border-black rounded-md hover:bg-gray-50 transition-colors">
           <Settings size={20} />
         </button>
       </div>

@@ -21,7 +21,7 @@ export const CodeView: React.FC<CodeViewProps> = ({ code }) => {
       <div className="absolute top-20 right-6 z-10">
         <button
           onClick={handleDownload}
-          className="flex items-center space-x-2 bg-white border border-gray-200 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-50 shadow-sm transition-colors"
+          className="flex items-center space-x-2 bg-white border border-black text-black px-4 py-2 rounded-md hover:bg-gray-50 shadow-sm transition-colors"
         >
           <Download size={16} />
           <span className="text-sm font-medium">Download</span>
