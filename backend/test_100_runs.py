@@ -3,7 +3,7 @@ import websockets
 import json
 import time
 
-async def test_single_run(run_id):
+async def run_single_test(run_id):
     uri = "ws://localhost:8000/api/chat"
     try:
         async with websockets.connect(uri) as websocket:
@@ -43,7 +43,7 @@ async def main():
 
     for i in range(1, num_runs + 1):
         print(f"Executing run {i}/{num_runs}...")
-        success = await test_single_run(i)
+        success = await run_single_test(i)
         if success:
             successful_runs += 1
         else:
