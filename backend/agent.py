@@ -62,11 +62,15 @@ class PlaywrightAgent:
             yield {"type": "log", "content": "Writing payload to local workspace..."}
 
             workspace_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend", "workspace")
-            os.makedirs(workspace_dir, exist_ok=True)
-            target_file = os.path.join(workspace_dir, "updated_script.py")
 
-            with open(target_file, "w") as f:
-                f.write(simulated_code)
+            def _write_file():
+                os.makedirs(workspace_dir, exist_ok=True)
+                target_file = os.path.join(workspace_dir, "updated_script.py")
+                with open(target_file, "w") as f:
+                    f.write(simulated_code)
+                return target_file
+
+            target_file = await asyncio.to_thread(_write_file)
 
             yield {"type": "log", "content": f"Successfully overwrote {target_file}"}
 
