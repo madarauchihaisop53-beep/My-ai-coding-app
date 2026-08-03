@@ -1,7 +1,6 @@
 import asyncio
 import websockets
 import json
-import time
 
 async def test_single_run(run_id):
     uri = "ws://localhost:8000/api/chat"
