@@ -17,8 +17,11 @@ class PlaywrightAgent:
             self.browser = await self.playwright.chromium.launch(headless=True)
 
             try:
-                with open("auth_state.json", "r") as f:
-                    storage_state = json.load(f)
+                def _load_json_file(filepath):
+                    with open(filepath, "r") as f:
+                        return json.load(f)
+
+                storage_state = await asyncio.to_thread(_load_json_file, "auth_state.json")
                 self.context = await self.browser.new_context(storage_state=storage_state)
             except (FileNotFoundError, json.JSONDecodeError):
                 self.context = await self.browser.new_context()
