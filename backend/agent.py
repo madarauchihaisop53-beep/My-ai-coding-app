@@ -2,8 +2,7 @@ import asyncio
 import json
 import os
 import time
-from playwright.async_api import async_playwright, Page, BrowserContext
-from playwright_stealth import stealth
+from playwright.async_api import async_playwright
 
 class PlaywrightAgent:
     def __init__(self):
