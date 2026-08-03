@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronRight, ChevronDown } from 'lucide-react';
 import clsx from 'clsx';
+import DOMPurify from 'dompurify';
 
 export interface Message {
   id: string;
@@ -58,7 +59,7 @@ export const ChatFeed: React.FC<ChatFeedProps> = ({ messages }) => {
                 <div className="bg-white border border-border rounded-xl p-6 shadow-sm w-full">
                   <div className="prose prose-sm max-w-none text-gray-800">
                     {/* Render content as markdown/html conceptually */}
-                    <div dangerouslySetInnerHTML={{ __html: msg.content }} />
+                    <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(msg.content) }} />
                   </div>
                 </div>
               </div>
