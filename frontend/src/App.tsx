@@ -3,8 +3,8 @@ import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { LandingCanvas } from './components/LandingCanvas';
 import { ChatLayout } from './components/ChatLayout';
+import { ChatInput } from './components/ChatInput';
 import { type Message } from './components/ChatFeed';
-import { Plus, ArrowUp } from 'lucide-react';
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -161,36 +161,15 @@ function App() {
           {!isChatActive ? (
             <>
               <LandingCanvas />
-              <div className="absolute bottom-4 md:bottom-8 left-0 right-0 flex justify-center px-4 md:px-0">
-                <div className="w-full max-w-2xl bg-white border border-border rounded-3xl p-2 flex items-end shadow-xl hover:shadow-2xl transition-shadow pointer-events-auto">
-                  <button className="p-3 text-black hover:bg-gray-50 bg-white border border-black rounded-full shrink-0 ml-1 mb-1 transition-colors" id="plus-btn-landing">
-                    <Plus size={20} />
-                  </button>
-                  <form onSubmit={handleInitialSend} className="flex-1 mx-3 flex items-end">
-                    <textarea
-                      id="landing-input"
-                      value={input}
-                      onChange={(e) => setInput(e.target.value)}
-                      placeholder="Request changes, add new features, ask for anything"
-                      className="w-full max-h-32 bg-transparent border-none focus:outline-none resize-none py-3 text-gray-900 placeholder-gray-400"
-                      rows={1}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' && !e.shiftKey) {
-                          e.preventDefault();
-                          handleInitialSend(e);
-                        }
-                      }}
-                    />
-                  </form>
-                  <button
-                    id="send-btn-landing"
-                    onClick={handleInitialSend}
-                    className="p-3 bg-primary text-white rounded-full shrink-0 mr-1 mb-1 hover:bg-blue-700 transition-colors shadow-md"
-                  >
-                    <ArrowUp size={20} />
-                  </button>
-                </div>
-              </div>
+              <ChatInput
+                input={input}
+                setInput={setInput}
+                onSubmit={handleInitialSend}
+                containerClassName="absolute bottom-4 md:bottom-8 left-0 right-0 flex justify-center px-4 md:px-0"
+                plusBtnId="plus-btn-landing"
+                inputId="landing-input"
+                sendBtnId="send-btn-landing"
+              />
             </>
           ) : (
             <ChatLayout
